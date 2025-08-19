@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Öğrenci Not Takip</title>
+    <style>
+        body { font-family: Arial; background: #f0f0f0; padding: 20px; }
+        .container { max-width: 500px; margin: auto; background: white; padding: 20px; border-radius: 10px; }
+        input, button { display: block; width: 100%; margin: 5px 0; padding: 10px; }
+        #ogrencilerListesi { margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Öğrenci Not Takip</h2>
+
+        <input type="text" id="ad" placeholder="Öğrenci Adı">
+        <input type="text" id="soyad" placeholder="Öğrenci Soyadı">
+        <input type="number" id="vize" placeholder="Vize Notu">
+        <input type="number" id="final" placeholder="Final Notu">
+        <button onclick="notEkle()">Not Ekle</button>
+
+        <button onclick="listele()">Öğrencileri Göster</button>
+        <div id="ogrencilerListesi"></div>
+    </div>
+
+    <script>
+        let ogrenciler = [];
+
+        function notEkle() {
+            const ad = document.getElementById('ad').value.trim();
+            const soyad = document.getElementById('soyad').value.trim();
+            const vize = parseFloat(document.getElementById('vize').value);
+            const final = parseFloat(document.getElementById('final').value);
+
+            if(!ad || !soyad || isNaN(vize) || isNaN(final)) {
+                alert("Lütfen tüm alanları doğru doldurun.");
+                return;
+            }
+
+            const ortalama = (vize*0.4) + (final*0.6);
+            const durum = ortalama >= 50 ? "Başarılı" : "Başarısız";
+
+            ogrenciler.push({ad, soyad, vize, final, ortalama, durum});
+            alert(`${ad} ${soyad} başarı durumu: ${durum}`);
+
+            // Alanları temizle
+            document.getElementById('ad').value = '';
+            document.getElementById('soyad').value = '';
+            document.getElementById('vize').value = '';
+            document.getElementById('final').value = '';
+        }
+
+        function listele() {
+            const listeDiv = document.getElementById('ogrencilerListesi');
+            listeDiv.innerHTML = "";
+            ogrenciler.forEach(o => {
+                listeDiv.innerHTML += `<p>${o.ad} ${o.soyad} -> Vize: ${o.vize}, Final: ${o.final}, Ortalama: ${o.ortalama.toFixed(2)}, Durum: ${o.durum}</p>`;
+            });
+        }
+    </script>
+</body>
+</html>
